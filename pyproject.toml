@@ -1,0 +1,16 @@
+[project]
+name = "claude_practice_one"
+version = "0.1.0"
+description = "A practice Python project."
+readme = "README.md"
+requires-python = ">=3.13"
+keywords = ["ai", "practice", "python"]
+classifiers = ["Programming Language :: Python :: 3"]
+dependencies = []
+
+[project.urls]
+"Homepage" = "https://example.com"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"

@@ -1,0 +1,3 @@
+"""Claude Practice One package."""
+
+__version__ = "0.1.0"
