@@ -1,21 +1,14 @@
-import io
-import unittest
-from contextlib import redirect_stdout
-
-from claude_practice_one import __version__
-from claude_practice_one.app import main
+import pytest
+from claude_practice_one.app import calculate_total
 
 
-class AppTest(unittest.TestCase):
-    def test_version(self):
-        self.assertEqual(__version__, "0.1.0")
-
-    def test_main_prints_message(self):
-        buffer = io.StringIO()
-        with redirect_stdout(buffer):
-            main()
-        self.assertIn("Hello from claude_practice_one!", buffer.getvalue())
+def test_calculate_total_success():
+    # Test a standard calculation
+    assert calculate_total(100, 0.05) == 105.00
+    assert calculate_total(19.99, 0.10) == 21.99
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_calculate_total_negative_values():
+    # Test that the function raises an error for negative inputs
+    with pytest.raises(ValueError):
+        calculate_total(-10, 0.05)
